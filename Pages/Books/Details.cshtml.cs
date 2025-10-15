@@ -10,7 +10,7 @@ using Ene_Andreea_Lab2.Models;
 
 namespace Ene_Andreea_Lab2.Pages.Books
 {
-    public class DetailsModel : PageModel
+    public class DetailsModel : BookCategoriesPageModel
     {
         private readonly Ene_Andreea_Lab2.Data.Ene_Andreea_Lab2Context _context;
 
@@ -30,6 +30,9 @@ namespace Ene_Andreea_Lab2.Pages.Books
 
             var book = await _context.Book
                 .Include(b => b.Author)
+                .Include(b => b.Publisher)
+                .Include(b => b.BookCategories).ThenInclude(b => b.Category)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
 
             if (book == null)
