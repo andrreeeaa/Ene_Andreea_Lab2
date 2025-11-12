@@ -1,5 +1,6 @@
 ﻿using Ene_Andreea_Lab2.Data;
 using Ene_Andreea_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -11,6 +12,7 @@ using System.Threading.Tasks;
 
 namespace Ene_Andreea_Lab2.Pages.Books
 {
+    [Authorize(Roles = "Admin")]
     public class CreateModel : BookCategoriesPageModel
     {
         private readonly Ene_Andreea_Lab2.Data.Ene_Andreea_Lab2Context _context;
